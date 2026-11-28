@@ -10,6 +10,7 @@ Deterministic preview compositor for layered product images. Give it a JSON mani
 - Shape plugins reshape a layer before texturing. The package ships no product profiles.
 - Resizes one lossless master into six artifacts: card (320), detail (800), and zoom (1600), each in AVIF and WebP.
 - Runs as a library, a CLI, or an HTTP service with one serialized queue and a subprocess worker.
+- Converts 2D DXF drawings to SVG through the `dxf` command and the `layerforge/dxf` entry point.
 
 ## Install
 
@@ -140,10 +141,33 @@ Pass the module to the library through `shapes`, to the CLI through `--shapes FI
 ```
 layerforge render manifest.json --out preview --asset-origin https://shop.example --shapes shapes.mjs
 layerforge --validate manifest.json
+layerforge dxf drawing.dxf --out drawing.svg --padding-mm 2 --stroke-mm 0.4
 layerforge serve --port 3100 --asset-origin https://shop.example
 ```
 
 The CLI reads `ASSET_ORIGIN`, `SHAPES_MODULE`, and `PORT` when the flag is absent.
+
+## DXF import
+
+`layerforge dxf` converts a 2D DXF drawing to a standalone SVG. It reads the
+`LINE`, `LWPOLYLINE`, `CIRCLE`, and `ARC` entities, honours `$INSUNITS`, flips
+the drawing to the SVG y axis, and wraps it in a millimetre-sized `viewBox`.
+
+```
+layerforge dxf plate.dxf --out plate.svg
+layerforge dxf plate.dxf --out plate.svg --padding-mm 0 --stroke-mm 0.3 --fill
+```
+
+The same conversion is available from the library:
+
+```js
+import { dxfToSvg } from "layerforge/dxf";
+
+const svg = dxfToSvg(dxfBytes, { paddingMm: 1, strokeMm: 0.5, fill: false });
+```
+
+Documents without a known `$INSUNITS` value are treated as millimetres. A
+document with no supported entity raises `DxfError`.
 
 ## Service
 

@@ -16,6 +16,8 @@ export {
   validateLayerManifest,
 } from "./manifest.mjs";
 
+export { DxfError, dxfToSvg } from "./dxf.mjs";
+
 export const previewArtifactSpecs = Object.freeze([
   Object.freeze({ role: "card", mimeType: "image/avif", width: 320, height: 320 }),
   Object.freeze({ role: "card", mimeType: "image/webp", width: 320, height: 320 }),
