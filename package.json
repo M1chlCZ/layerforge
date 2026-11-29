@@ -1,6 +1,6 @@
 {
   "name": "layerforge",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Deterministic headless compositor for layer-manifest product previews.",
   "type": "module",
   "license": "MIT",
@@ -26,6 +26,7 @@
   },
   "exports": {
     ".": "./src/index.mjs",
+    "./dxf": "./src/dxf.mjs",
     "./server": "./src/server.mjs",
     "./schema/layer-manifest.schema.json": "./schema/layer-manifest.schema.json",
     "./package.json": "./package.json"
